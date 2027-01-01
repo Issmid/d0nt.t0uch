@@ -21,9 +21,80 @@ summary{cursor:pointer;font-size:18px;font-weight:600;padding:18px 0}details{mar
 #texture{width:auto;height:auto}#sample{min-height:232px}
 .kit>*{min-width:0}
 @media(max-width:420px){#levels button{font-size:13px}.kit>aside,.kit>article{padding:15px}}
+
+[hidden]{display:none!important}
+#studio{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}
+#studio button{flex:1;white-space:nowrap;min-width:102px}
+#studio [aria-pressed=true],.primary{background:#d2ff45;color:#162011;border:1px solid #d2ff45}
+.primary{display:block;text-align:center;text-decoration:none;width:100%;font-weight:700;padding:11px;border-radius:9px}
+.dims.videoGrid{grid-template-columns:1fr 1fr}
+#motionHelp,.limit,#aeKit aside p,#vStatus{color:#bdc9c6;font-size:14px;margin:12px 0}
+#player{display:block;width:100%;max-height:50vh;margin-bottom:16px;background:#111}
+#bar{width:100%;accent-color:#d2ff45;margin:12px 0}
+#codeView{white-space:pre;max-height:340px;overflow:auto;font:13px/1.6 monospace}
+#motionCanvas{align-self:center}#aeKit h2{margin-top:10px}
+@media(max-width:560px){#studio{display:grid;grid-template-columns:1fr 1fr}#studio button{padding:9px 4px}}
 </style>
 <main><header><strong><svg width="30" height="34" viewBox="0 0 30 34"><path fill="#d2ff45" d="M15 1 29 6v10q0 10-14 17Q1 26 1 16V6Z"/><path stroke="#102b21" stroke-width="3" fill="none" d="m8 16 5 5 9-11"/></svg>d0nt<b>.</b>T0uch</strong><small>● GAMBAR DIPROSES LOKAL</small></header>
 
+<nav id="studio" aria-label="Jenis overlay">
+<button data-tab="photo" aria-pressed="true">Photoshop</button>
+<button data-tab="video" aria-pressed="false">Video</button>
+<button data-tab="concat" aria-pressed="false">Concat</button>
+<button data-tab="ae" aria-pressed="false">After Effects</button>
+</nav>
+<div id="motion" hidden>
+<small id="motionTag">02 / VIDEO</small>
+<h1>Tekstur bergerak. <em>Tanpa unggah footage.</em></h1>
+<p>Gabungkan pola tetap dan butiran bergerak dalam satu loop tanpa audio. Video dibuat di browser.</p>
+<section class="kit">
+<article>
+<div class="row"><small>PRATINJAU · SAMPEL 480 × 270</small><button id="newSeed">Acak ulang ↻</button></div>
+<canvas id="motionCanvas" width="480" height="270" style="width:100%;border-radius:10px"></canvas>
+<div class="row"><button id="playGrain">Putar sampel ▷</button><b id="useAt"></b></div>
+<div id="motionHelp"></div>
+</article>
+<aside>
+<div class="dims videoGrid">
+<label>Mode<select id="vMode"><option>Ghost</option><option selected>Shield</option><option>Chaos</option></select></label>
+<label>Format<select id="vFormat"><option value="webm">WebM · VP8</option><option value="mp4">MP4 · H.264</option></select></label>
+</div>
+<label>Resolusi<select id="resolution">
+<option value="1280x720">HD · 1280 × 720</option>
+<option value="1920x1080" selected>Full HD · 1920 × 1080</option>
+<option value="1080x1920">Vertikal · 1080 × 1920</option>
+<option value="2048x1080">2K · 2048 × 1080</option>
+<option value="3840x2160">4K · 3840 × 2160</option>
+<option value="custom">Kustom</option></select></label>
+<div class="dims videoGrid" id="customSize" hidden>
+<label>Lebar<input id="vw" type="number" value="1920" min="64" max="4096" step="2"></label>
+<label>Tinggi<input id="vh" type="number" value="1080" min="64" max="4096" step="2"></label>
+</div>
+<div class="dims videoGrid">
+<label>FPS<select id="vFPS"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+<label>Detik (5–60)<input id="vSeconds" type="number" value="5" min="5" max="60"></label>
+</div>
+<button class="primary" id="render">Buat video</button>
+<progress id="bar" hidden></progress><button id="stopRender" hidden>Batalkan</button>
+<p id="vStatus" role="status">Coba loop 5 detik dulu. 4K butuh lebih banyak waktu dan memori.</p>
+</aside>
+</section>
+<footer id="output" hidden><h2>Hasil render</h2><video id="player" muted controls loop playsinline></video><a id="saveFilm" class="primary">Unduh video ↓</a></footer>
+<p class="limit">Pola tetap bisa ikut tertangkap saat screenshot. Kompresi dapat melemahkannya. Belum terbukti mencegah penggunaan oleh AI.</p>
+</div>
+<div id="aeKit" hidden>
+<small>04 / AFTER EFFECTS</small>
+<h1>Satu layer. <em>Tiga mode.</em></h1>
+<p>Tambahkan tekstur langsung ke komposisi aktif tanpa mengunggah atau merender footage di sini.</p>
+<section class="kit"><article>
+<h2>Pasang dari After Effects</h2>
+<ol><li>Buka komposisi tujuan.</li><li>Pilih <b>File → Scripts → Run Script File…</b> dan buka d0nt.T0uch.jsx.</li><li>Pilih Ghost, Shield, atau Chaos lalu klik <b>Buat overlay</b>.</li><li>Atur opacity layer paling atas. Gunakan Undo untuk membatalkan.</li></ol>
+</article><aside><small>EXTENDSCRIPT / JSX</small><h2>d0nt.T0uch.jsx</h2>
+<p>Satu precomp dengan noise bawaan, dua skala statis dan grain dinamis. Ukuran, durasi dan FPS mengikuti komposisi.</p>
+<a id="saveJSX" class="primary" download="d0nt.T0uch.jsx">Unduh script JSX ↓</a>
+<p>Eksperimental. Simpan proyek sebelum mencoba. Script tidak membutuhkan akses jaringan atau penulisan file.</p></aside></section>
+<details><summary>Lihat kode JSX</summary><pre id="codeView"></pre></details>
+</div>
 <div id="overlay">
 <small>01 / PHOTOSHOP</small>
 <h1>Unduh tekstur. <em>Foto tetap di Photoshop.</em></h1>
@@ -186,4 +257,267 @@ function initKit(){
  }
 }
 initKit()
+</script><script id="jsxSource" type="text/plain">
+/* d0nt.T0uch | After Effects | File > Scripts > Run Script File
+   Uses built-in Noise. No file, network, or footage access required. */
+(function () {
+    var comp = app.project && app.project.activeItem;
+    if (!(comp instanceof CompItem)) {
+        alert("Buka composition yang ingin diberi overlay, lalu jalankan lagi.");
+        return;
+    }
+    var ui = new Window("dialog", "d0nt.T0uch / Video");
+    ui.orientation = "column";
+    ui.alignChildren = "fill";
+    ui.add("statictext", undefined, comp.width + " x " + comp.height + "   |   " + comp.frameRate.toFixed(2) + " fps");
+    var mode = ui.add("dropdownlist", undefined, ["Ghost", "Shield", "Chaos"]);
+    mode.selection = 1;
+    var note = ui.add("statictext", undefined, "Soft Light  |  14% opacity");
+    var strength = [8, 14, 22];
+    mode.onChange = function () { note.text = "Soft Light  |  " + strength[mode.selection.index] + "% opacity"; };
+    var buttons = ui.add("group");
+    buttons.add("button", undefined, "Batal", {name:"cancel"});
+    buttons.add("button", undefined, "Buat overlay", {name:"ok"});
+    if (ui.show() !== 1) return;
+    var index = mode.selection.index, id = Math.floor(Math.random() * 1000000);
+    var title = "d0nt.T0uch - " + mode.selection.text + " - " + id;
+    var made = [], overlay = null, folder;
+    function keep(item) {
+        made.push(item);
+        item.parentFolder = folder;
+        return item;
+    }
+    function transform(layer, key, value) {
+        layer.property("ADBE Transform Group").property(key).setValue(value);
+    }
+    function addNoise(target, name, amount, seconds) {
+        var layer = target.layers.addSolid([0.5,0.5,0.5], name, target.width, target.height, target.pixelAspect, seconds);
+        keep(layer.source);
+        var fx = layer.property("ADBE Effect Parade").addProperty("ADBE Noise");
+        fx.property(1).setValue(amount);
+        fx.property(2).setValue(0);
+        return layer;
+    }
+    function fit(layer, target) {
+        layer.startTime = 0;
+        layer.inPoint = 0;
+        layer.outPoint = target.duration;
+    }
+    app.beginUndoGroup("d0nt.T0uch - " + mode.selection.text);
+    try {
+        folder = app.project.items.addFolder(title);
+        made.push(folder);
+        var w = comp.width, h = comp.height, fps = comp.frameRate, d = comp.duration, pa = comp.pixelAspect;
+        var mix = keep(app.project.items.addComp(title, w, h, pa, d, fps));
+        var fine = addNoise(mix, "Dynamic grain", [22,36,50][index], d);
+        fit(fine, mix);
+        var sizes = [4,16];
+        for (var j = 0; j < sizes.length; j++) {
+            var s = sizes[j], fw = Math.max(4,Math.ceil(w/s)), fh = Math.max(4,Math.ceil(h/s));
+            var tex = keep(app.project.items.addComp("Static " + s + " px - " + id, fw, fh, pa, 2, fps));
+            addNoise(tex, "Monochrome grain", [24,40,60][index], 2);
+            var fixed = mix.layers.add(tex);
+            fixed.timeRemapEnabled = true;
+            var remap = fixed.property("ADBE Time Remapping");
+            var still = Math.floor(Math.random()*fps)/fps;
+            for (var k = 1; k <= remap.numKeys; k++) remap.setValueAtKey(k, still);
+            fit(fixed, mix);
+            transform(fixed, "ADBE Scale", [100*w/fw,100*h/fh]);
+            transform(fixed, "ADBE Opacity", j === 0 ? 36 : [12,23,32][index]);
+        }
+        overlay = comp.layers.add(mix);
+        fit(overlay, comp);
+        overlay.blendingMode = BlendingMode.SOFT_LIGHT;
+        transform(overlay, "ADBE Opacity", strength[index]);
+        overlay.moveToBeginning();
+    } catch (e) {
+        if (overlay) try { overlay.remove(); } catch (ignored) {}
+        for (var n = made.length-1; n >= 0; n--) try { made[n].remove(); } catch (ignored2) {}
+        alert("Overlay gagal dibuat. " + e.toString() + " (line " + e.line + ")");
+    } finally {
+        app.endUndoGroup();
+    }
+}());
+</script>
+<script>
+function dtMux(frames,w,h,fps,avcc){
+ const bytes=(...x)=>Uint8Array.from(x),str=s=>new TextEncoder().encode(s)
+ const u16=n=>bytes(n>>8,n),u32=n=>bytes(n>>>24,n>>>16,n>>>8,n)
+ const zero=n=>new Uint8Array(n),join=(...items)=>new Blob(items)
+ if(avcc){
+  const box=(tag,...parts)=>{const d=join(...parts);return join(u32(d.size+8),str(tag),d)}
+  const full=(tag,flags,...parts)=>box(tag,u32(flags),...parts)
+  const n=frames.length,one=u32(65536),matrix=join(one,zero(12),one,zero(12),u32(0x40000000))
+  const ftyp=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'))
+  const mvhd=full('mvhd',0,zero(8),u32(fps),u32(n),one,u16(256),zero(10),matrix,zero(24),u32(2))
+  const tkhd=full('tkhd',7,zero(8),u32(1),zero(4),u32(n),zero(16),matrix,u32(w*65536),u32(h*65536))
+  const mdhd=full('mdhd',0,zero(8),u32(fps),u32(n),u16(0x55c4),u16(0))
+  const hdlr=full('hdlr',0,zero(4),str('vide'),zero(12),str('Video'),bytes(0))
+  const dinf=box('dinf',full('dref',0,u32(1),full('url ',1)))
+  const avc1=box('avc1',zero(6),u16(1),zero(16),u16(w),u16(h),u32(72*65536),u32(72*65536),zero(4),u16(1),zero(32),u16(24),u16(65535),box('avcC',avcc))
+  const keys=frames.flatMap((f,i)=>f.key?[u32(i+1)]:[])
+  const stbl=box('stbl',full('stsd',0,u32(1),avc1),full('stts',0,u32(1),u32(n),u32(1)),
+   full('stss',0,u32(keys.length),...keys),full('stsc',0,u32(1),u32(1),u32(n),u32(1)),
+   full('stsz',0,u32(0),u32(n),...frames.map(f=>u32(f.data.length))),full('stco',0,u32(1),u32(ftyp.size+8)))
+  const minf=box('minf',full('vmhd',1,zero(8)),dinf,stbl)
+  const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)))
+  return new Blob([ftyp,box('mdat',...frames.map(f=>f.data)),moov],{type:'video/mp4'})
+ }
+ const el=(id,...parts)=>{
+  const d=join(...parts),tag=id<=255?bytes(id):id<=65535?u16(id):id<=16777215?bytes(id>>16,id>>8,id):u32(id)
+  return join(tag,bytes(8),u32(d.size),d)
+ }
+ const num=(id,n)=>el(id,n<256?bytes(n):u32(n))
+ const header=el(0x1a45dfa3,num(0x4286,1),num(0x42f7,1),num(0x42f2,4),num(0x42f3,8),el(0x4282,str('webm')),num(0x4287,2),num(0x4285,2))
+ const dur=new DataView(new ArrayBuffer(8));dur.setFloat64(0,frames.length*1000/fps)
+ const info=el(0x1549a966,num(0x2ad7b1,1000000),el(0x4489,dur.buffer),el(0x4d80,str('dt')),el(0x5741,str('dt')))
+ const tracks=el(0x1654ae6b,el(0xae,num(0xd7,1),num(0x73c5,1),num(0x83,1),el(0x86,str('V_VP8')),num(0x23e383,Math.round(1e9/fps)),el(0xe0,num(0xb0,w),num(0xba,h))))
+ const clusters=[]
+ for(let i=0;i<frames.length;i+=fps){
+  const blocks=frames.slice(i,i+fps).map((f,j)=>el(0xa3,bytes(129),u16(Math.round(j*1000/fps)),bytes(f.key?128:0),f.data))
+  clusters.push(el(0x1f43b675,num(0xe7,Math.round(i*1000/fps)),...blocks))
+ }
+ return new Blob([header,el(0x18538067,info,tracks,...clusters)],{type:'video/webm'})
+}
+async function dtRender({w,h,fps,seconds,format,mode,seed,concat},signal,progress){
+ if(!globalThis.VideoEncoder||!globalThis.VideoFrame)throw Error('Gunakan Brave, Chrome atau Edge terbaru lewat HTTPS.')
+ if(![w,h].every(v=>Number.isInteger(v)&&v>=64&&v<=4096&&v%2===0)||w*h>8847360)throw Error('Ukuran harus genap, 64?4096 px per sisi dan maksimal 8,84 MP.')
+ if(!Number.isInteger(seconds)||seconds<5||seconds>60)throw Error('Durasi harus 5?60 detik bulat.')
+ const mp4=format==='mp4',total=seconds*fps
+ const config={codec:mp4?(w*h>2228224?'avc1.420034':w*h>921600?'avc1.42002a':'avc1.420020'):'vp8',width:w,height:h,framerate:fps,bitrate:Math.min(44000000,Math.max(1600000,Math.round(w*h*fps*(mp4 ? .80 : .36)))),latencyMode:'quality'}
+ if(mp4)config.avc={format:'avc'}
+ if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('Codec tidak tersedia. Coba WebM atau resolusi lebih kecil.')
+ const frames=[]
+ let error,avcc,size=0
+ const encoder=new VideoEncoder({error:e=>{error=e},output:(chunk,meta)=>{
+  if(error)return
+  if(meta.decoderConfig?.description)avcc=new Uint8Array(meta.decoderConfig.description)
+  size+=chunk.byteLength
+  if(size>360000000){error=Error('Batas memori 360 MB. Kurangi durasi.');return}
+  if(Math.round(chunk.timestamp*fps/1e6)!==frames.length){error=Error('Frame terlewat. Coba resolusi atau FPS lebih rendah.');return}
+  const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data)
+  frames.push({key:chunk.type==='key',data})
+ }})
+ try{
+  encoder.configure(config)
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h
+  const ctx=canvas.getContext('2d',{alpha:false})
+  const image=ctx.createImageData(w,h),pixels=new Uint32Array(image.data.buffer)
+  grain(w,h,seed,mode,image.data)
+  const fixed=new Float32Array(w*h),a=mode==='ghost'?10:mode==='shield'?18:29
+  const gain=concat?1.65:1
+  for(let j=0;j<fixed.length;j++)fixed[j]=127.5+(image.data[j*4]-127.5)*gain
+  const wave=new Float32Array(1024)
+  for(let i=0;i<1024;i++)wave[i]=a*gain*Math.cos(i*Math.PI/512)
+  const lookup=new Uint32Array(256)
+  for(let v=0;v<256;v++)lookup[v]=0xff000000|v*65793
+  for(let i=0;i<total;i++){
+   if(signal.aborted)throw Error('Render dibatalkan.')
+   if(error)throw error
+   const phase=1024*i/total
+   for(let j=0;j<fixed.length;j++){
+    let z=Math.imul(j^seed,0x9e3779b1);z=Math.imul(z^(z>>>16),0x7feb352d)
+    const k=((z>>>12)&7)+3
+    const y=(j/w)|0,x=j-y*w
+    let b=Math.imul((x>>2)^Math.imul(y>>2,12347)^seed,0x7feb352d)
+    b=Math.imul(b^(b>>>16),0x846ca68b)
+    const v=fixed[j]+.45*wave[((z>>>22)+Math.round(phase*(k*seconds+(z&3))))&1023]+.86*wave[((b>>>22)+Math.round(phase*((2+((b>>>12)&3))*seconds+(b&3))))&1023]
+    pixels[j]=lookup[Math.max(0,Math.min(255,Math.round(v)))]
+   }
+   ctx.putImageData(image,0,0)
+   const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)})
+   try{encoder.encode(frame,{keyFrame:i%fps===0})}finally{frame.close()}
+   if(encoder.encodeQueueSize>=4)await encoder.flush()
+   if(i%4===0){progress(i+1,total);await new Promise(r=>setTimeout(r,0))}
+  }
+  await encoder.flush()
+  if(error)throw error
+  if(signal.aborted)throw Error('Render dibatalkan.')
+  if(frames.length!==total||mp4&&!avcc)throw Error('Hasil tidak lengkap. Coba WebM atau resolusi lebih kecil.')
+  progress(total,total)
+  return dtMux(frames,w,h,fps,mp4?avcc:null)
+ }finally{if(encoder.state!=='closed')encoder.close()}
+}
+function initMotion(){
+ const e=id=>document.getElementById(id),tabs=[...e('studio').querySelectorAll('button')]
+ let target='photo',seed,playing=false,timer,job,url
+ const jsx=e('jsxSource').textContent.trim()+'\n'
+ e('codeView').textContent=jsx
+ e('saveJSX').href=URL.createObjectURL(new Blob([jsx],{type:'application/octet-stream'}))
+ const mode=()=>e('vMode').value.toLowerCase()
+ const canvas=e('motionCanvas'),ctx=canvas.getContext('2d')
+ let base,frame,phase=0
+ function paint(){
+  const a=mode()==='ghost'?10:mode()==='shield'?18:29
+  const gain=target==='concat'?1.65:1
+  for(let j=0,r=0;j<base.length;j+=4,r++){
+   const x=r%480,y=Math.floor(r/480)
+   let b=Math.imul((x>>2)^Math.imul(y>>2,12347)^seed,0x7feb352d)
+   b=Math.imul(b^(b>>>16),0x846ca68b)
+   const v=127.5+(base[j]-127.5)*gain+.86*a*gain*Math.cos(2*Math.PI*((b>>>22)/1024+phase*(2+((b>>>12)&3))))
+   frame.data[j]=frame.data[j+1]=frame.data[j+2]=v;frame.data[j+3]=255
+  }
+  ctx.putImageData(frame,0,0)
+ }
+ function pause(){clearInterval(timer);playing=false;e('playGrain').textContent='Putar sampel ▷'}
+ function preview(){
+  const concat=target==='concat',name=mode()
+  e('useAt').textContent=concat?'Normal · '+({ghost:2,shield:4,chaos:7})[name]+'%':'Soft Light · '+profiles[name].opacity+'%'
+  e('motionHelp').textContent=concat?'Impor video ke Concat. Taruh di track atas, gunakan opacity rendah sesuai angka di atas, lalu ulangi klip sampai akhir. Mode Normal bisa sedikit menurunkan kontras.':'Taruh di atas footage, pilih Soft Light dan sesuaikan opacity. Ulangi klip untuk video yang lebih panjang.'
+  frame=ctx.createImageData(480,270);base=new Uint8ClampedArray(frame.data.length)
+  grain(480,270,seed,name,base);paint()
+ }
+ function randomize(){seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;preview()}
+ function switchTab(id){
+  if(job)return
+  pause();target=id;e('output').hidden=true
+  for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.tab===id))
+  e('overlay').hidden=id!=='photo';e('watermarks').hidden=id!=='photo'
+  e('motion').hidden=id!=='video'&&id!=='concat';e('aeKit').hidden=id!=='ae'
+  if(!e('motion').hidden){
+   e('motionTag').textContent=id==='concat'?'03 / CONCAT':'02 / VIDEO'
+   e('vFormat').value='webm'
+   randomize()
+  }
+ }
+ for(const b of tabs)b.onclick=()=>{if(location.hash==='#'+b.dataset.tab)switchTab(b.dataset.tab);else location.hash=b.dataset.tab}
+ function route(){const tab=tabs.find(t=>t.dataset.tab===location.hash.slice(1));switchTab(tab?tab.dataset.tab:'photo')}
+ window.addEventListener('hashchange',route);route()
+ e('playGrain').onclick=()=>{
+  if(playing){pause();return}
+  playing=true;e('playGrain').textContent='Jeda Ⅱ'
+  timer=setInterval(()=>{phase=(phase+1/15)%1;paint()},1000/15)
+ }
+ e('newSeed').onclick=randomize;e('vMode').onchange=preview
+ e('resolution').onchange=()=>{e('customSize').hidden=e('resolution').value!=='custom'}
+ e('stopRender').onclick=()=>job?.abort()
+ const controls=[...tabs,...e('motion').querySelectorAll('input,select,button:not(#stopRender)')]
+ e('render').onclick=async()=>{
+  if(job)return
+  pause()
+  const size=e('resolution').value
+  const [w,h]=size==='custom'?[+e('vw').value,+e('vh').value]:size.split('x').map(Number)
+  const fps=+e('vFPS').value,seconds=+e('vSeconds').value,format=e('vFormat').value
+  const params={w,h,fps,seconds,format,mode:mode(),seed,concat:target==='concat'}
+  const bar=e('bar'),msg=e('vStatus')
+  job=new AbortController()
+  for(const c of controls)c.disabled=true
+  bar.hidden=e('stopRender').hidden=false;bar.value=0;bar.max=fps*seconds||1
+  msg.textContent='Menyiapkan video…'
+  try{
+   const film=await dtRender(params,job.signal,(n,total)=>{bar.value=n;msg.textContent='Render '+n+' / '+total+' frame'})
+   if(url)URL.revokeObjectURL(url)
+   url=URL.createObjectURL(film)
+   e('player').src=e('saveFilm').href=url
+   e('saveFilm').download='d0nt-'+target+'-'+params.mode+'-'+w+'x'+h+'-'+fps+'fps-'+seed.toString(16)+'.'+format
+   e('saveFilm').textContent='Unduh '+format.toUpperCase()+' · '+(film.size/1e6).toFixed(1)+' MB ↓'
+   e('output').hidden=false
+   e('output').querySelector('h2').textContent=target.toUpperCase()+' / '+params.mode+' · '+w+' × '+h+' · '+fps+' fps · '+seconds+' s'
+   msg.textContent='Video siap di bawah. Sampel baru disiapkan untuk render berikutnya.'
+   randomize()
+  }catch(err){msg.textContent='Render gagal atau dibatalkan. '+err.message}
+  finally{job=null;for(const c of controls)c.disabled=false;bar.hidden=e('stopRender').hidden=true}
+ }
+}
+initMotion()
 </script></html>
