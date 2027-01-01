@@ -10,17 +10,28 @@ strong{font:900 28px/1 monospace;letter-spacing:-2px}em{color:#d2ff45}body{backg
 #overlay footer strong{font:600 15px "Segoe UI",sans-serif;letter-spacing:0}li{margin:6px 0}#overlay footer p{margin:0;font-size:14px}
 summary{cursor:pointer;font-size:18px;font-weight:600;padding:18px 0}details{margin-top:18px;border-top:1px solid #394240}
 @media(max-width:760px){.kit{grid-template-columns:1fr}#sample{min-height:155px}}
+
+#levels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 10px}
+#levels button{padding:10px 2px;font:700 15px "Segoe UI",sans-serif}
+#levels button[aria-pressed=true]{color:#d2ff45;background:#28351e;border-color:#d2ff45}
+#levels button:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#a6f5ce;margin-right:6px}
+#levels button:nth-child(2):before{background:#ffcc62}#levels button:last-child:before{background:#ff797d}
+#note{font-size:14px;margin:0 0 8px;min-height:44px}
+#blend{font:600 14px monospace;color:#d2ff45}
+#texture{width:auto;height:auto}#sample{min-height:232px}
+.kit>*{min-width:0}
+@media(max-width:420px){#levels button{font-size:13px}.kit>aside,.kit>article{padding:15px}}
 </style>
 <main><header><strong><svg width="30" height="34" viewBox="0 0 30 34"><path fill="#d2ff45" d="M15 1 29 6v10q0 10-14 17Q1 26 1 16V6Z"/><path stroke="#102b21" stroke-width="3" fill="none" d="m8 16 5 5 9-11"/></svg>d0nt<b>.</b>T0uch</strong><small>● GAMBAR DIPROSES LOKAL</small></header>
 
 <div id="overlay">
 <small>01 / PHOTOSHOP</small>
 <h1>Unduh tekstur. <em>Foto tetap di Photoshop.</em></h1>
-<p>Buat overlay PNG sesuai ukuran kanvasmu. Tanpa unggah foto, tanpa akun.</p>
+<p>Pilih mode dan ukuran kanvas. Setiap unduhan memakai pola baru tanpa perlu mengunggah foto.</p>
 <section class="kit">
 <article>
 <div class="row"><small>PRATINJAU TEKSTUR · 1:1</small><button id="reroll">Acak ulang ↻</button></div>
-<div id="sample"><canvas id="texture" width="720" height="320"></canvas></div>
+<div id="sample"><canvas id="texture" width="800" height="560"></canvas></div>
 <div class="row"><span id="seedId"></span><small>PNG · GRAYSCALE</small></div>
 </article>
 <aside>
@@ -28,16 +39,22 @@ summary{cursor:pointer;font-size:18px;font-weight:600;padding:18px 0}details{mar
 <div class="dims"><label>Lebar (px)<input id="tw" type="number" value="3000" min="1" max="8192" required></label>
 <button id="swap" aria-label="Tukar lebar dan tinggi">⇄</button>
 <label>Tinggi (px)<input id="th" type="number" value="3000" min="1" max="8192" required></label></div>
-<label>Tekstur<select id="grainType"><option value="fine">Halus · 1 px</option><option value="mix">Campuran · 1 dan 2 px</option><option value="bold">Kasar · 1 dan 4 px</option></select></label>
+<div class="row"><b>Mode tekstur</b><span id="blend"></span></div>
+<div id="levels" role="group" aria-label="Mode tekstur">
+<button data-mode="ghost" aria-pressed="false">Ghost</button>
+<button data-mode="shield" aria-pressed="true">Shield</button>
+<button data-mode="chaos" aria-pressed="false">Chaos</button>
+</div>
+<p id="note" aria-live="polite"></p>
 <button id="download">Unduh overlay PNG ↓</button>
 <div id="result" role="status">Maks. 8192 px per sisi dan 24 MP.</div>
 </aside>
 </section>
 <footer><b>Cara pasang di Photoshop</b><ol>
 <li>Pilih <strong>File → Place Embedded</strong> dan masukkan PNG di atas foto. Pastikan layer menutupi seluruh kanvas.</li>
-<li>Ubah mode layer dari Normal ke <strong>Soft Light</strong>. Mulai dengan opacity <strong>10%</strong>.</li>
+<li>Ubah mode layer dari Normal ke <strong>Soft Light</strong>. Mulai dengan opacity <strong id="opacityTip">14%</strong>.</li>
 <li>Cek pada zoom 100%. Sesuaikan opacity, lalu ekspor salinan PNG.</li>
-</ol><p>PNG ini sengaja terlihat abu-abu saat dibuka sendiri. Teksturnya acak dan belum terbukti mencegah pelatihan, edit, atau pembuatan video oleh AI.</p></footer>
+</ol><p><b>Kalau di-screenshot?</b> Pola 1, 4 dan 16 px menyatu dengan gambar setelah diekspor. Sebagian bisa ikut tertangkap, tetapi resize dan kompresi bisa menghilangkannya. Overlay ini tidak memblokir screenshot dan belum terbukti mencegah penggunaan oleh AI.</p></footer>
 </div>
 <details id="watermarks"><summary>02 / Pasang watermark di browser</summary>
 <p>Pasang watermark, atur ukuran, lalu bagikan salinannya. File asli tetap utuh.</p>
@@ -58,32 +75,89 @@ summary{cursor:pointer;font-size:18px;font-weight:600;padding:18px 0}details{mar
 <hr><b>Batas perlindungan</b><p>Watermark membantu menunjukkan asal gambar. Versi ini belum bisa mencegah penggunaan sebagai referensi, animasi video, peniruan gaya, atau edit AI. Rilis baru perlu diuji terpisah.</p>
 <a href="https://glaze.cs.uchicago.edu/faq.html" target=_blank rel=noreferrer>Pelajari Glaze untuk perlindungan gaya ↗</a><div id="join" hidden><hr><div class=row><b>Ikut mengembangkan d0nt.T0uch</b><a id="ideas" target="_blank" rel="noreferrer">Usulkan fitur</a><a id="repo" target="_blank" rel="noreferrer">Kode di GitHub ↗</a></div></div></footer></main>
 <script src="sources.js"></script><script src="watermark.js"></script><script src="app.js"></script><script>
+const profiles={
+ "ghost": {
+  "fine": 42,
+  "mid": 25,
+  "large": 16,
+  "opacity": 8,
+  "description": "Butiran tipis untuk detail halus. Paling mudah memudar saat diperkecil."
+ },
+ "shield": {
+  "fine": 62,
+  "mid": 66,
+  "large": 46,
+  "opacity": 14,
+  "description": "Tekstur seimbang dengan pola lebih lebar untuk gambar yang dibagikan ulang."
+ },
+ "chaos": {
+  "fine": 82,
+  "mid": 92,
+  "large": 88,
+  "opacity": 22,
+  "description": "Pola besar paling terlihat. Cek area kulit dan gradasi sebelum ekspor."
+ }
+}
 function grain(w,h,seed,mode,out){
- let t=seed||1
- function rand(){t^=t<<13;t^=t>>>17;t^=t<<5;return (t>>>0)/4294967296-.5}
- const scale=mode==='fine'?0:mode==='mix'?2:4
- const row=new Float32Array(w)
+ const p=profiles[mode]
+ // Coordinate-based noise keeps preview pixels identical to the export at any width.
+ function noise(x,y,key){
+  let n=seed^key^Math.imul(x,0x9e3779b1)^Math.imul(y,0x85ebca77)
+  n=Math.imul(n^(n>>>16),0x7feb352d)
+  n=Math.imul(n^(n>>>15),0x846ca68b)
+  return ((n^(n>>>16))>>>0)/4294967296-.5
+ }
+ function band(size,key){
+  const count=Math.ceil(w/size)+1
+  const a=new Float32Array(count),b=new Float32Array(count),row=new Float32Array(w)
+  return y=>{
+   if(y%size===0)for(let x=0;x<count;x++){
+    a[x]=noise(x,y/size,key);b[x]=noise(x,y/size+1,key)
+   }
+   let v=(y%size)/size;v=v*v*(3-2*v)
+   for(let k=0;k<count-1;k++){
+    const left=a[k]+(b[k]-a[k])*v,right=a[k+1]+(b[k+1]-a[k+1])*v
+    for(let j=0;j<size&&k*size+j<w;j++){
+     const t=j/size
+     row[k*size+j]=left+(right-left)*t*t*(3-2*t)
+    }
+   }
+   return row
+  }
+ }
+ const medium=band(4,1341),large=band(16,7129)
  for(let y=0,i=0;y<h;y++){
-  if(scale&&y%scale===0)for(let x=0;x<w;x+=scale)row.fill(rand(),x,x+scale)
+  const m=medium(y),l=large(y)
   for(let x=0;x<w;x++){
-   const v=Math.round(127.5+60*(rand()+rand())+72*row[x])
+   const v=Math.round(127.5+p.fine*noise(x,y,329)+p.mid*m[x]+p.large*l[x])
    out[i++]=v;out[i++]=v;out[i++]=v;out[i++]=255
   }
  }
 }
 function initKit(){
  const el=id=>document.getElementById(id)
- const width=el('tw'),height=el('th'),mode=el('grainType'),btn=el('download'),msg=el('result')
- let seed
+ const width=el('tw'),height=el('th'),btn=el('download'),msg=el('result')
+ let seed,mode='shield'
+ const choices=el('levels').querySelectorAll('button')
+ function chooseMode(value){
+  mode=value
+  for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+  el('note').textContent=profiles[mode].description
+  el('opacityTip').textContent=profiles[mode].opacity+'%'
+  el('blend').textContent='Soft Light · '+profiles[mode].opacity+'%'
+  msg.textContent='Maks. 8192 px per sisi dan 24 MP.'
+ }
+ for(const b of choices)b.onclick=()=>{chooseMode(b.dataset.mode);preview()}
+ chooseMode(mode)
  function preview(){
   const c=el('texture'),ctx=c.getContext('2d'),frame=ctx.createImageData(c.width,c.height)
-  grain(c.width,c.height,seed,mode.value,frame.data)
+  grain(c.width,c.height,seed,mode,frame.data)
   ctx.putImageData(frame,0,0)
   el('seedId').textContent='NO. '+seed.toString(16).toUpperCase().padStart(8,'0')
  }
  function shuffle(){seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;preview()}
  el('reroll').onclick=shuffle
- mode.onchange=preview
+
  el('swap').onclick=()=>{const v=width.value;width.value=height.value;height.value=v}
  shuffle()
  btn.onclick=async()=>{
@@ -91,8 +165,8 @@ function initKit(){
   if(!width.checkValidity()||!height.checkValidity()||w*h>24000000){
    msg.textContent='Gunakan angka bulat 1–8192 px. Total maksimal 24 juta piksel.';return
   }
-  const id=seed,style=mode.value
-  btn.disabled=true;msg.textContent='Menyiapkan PNG…'
+  const id=seed,style=mode
+  for(const b of [...choices,el('reroll'),btn,width,height,el('swap')])b.disabled=true;msg.textContent='Menyiapkan PNG…'
   const c=document.createElement('canvas')
   try{
    await new Promise(resolve=>setTimeout(resolve,40))
@@ -105,9 +179,10 @@ function initKit(){
    a.href=URL.createObjectURL(blob)
    a.download='d0nt.T0uch-'+style+'-'+w+'x'+h+'-'+id.toString(16)+'.png'
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-   msg.textContent='PNG '+w+' × '+h+' siap. Pakai Soft Light di Photoshop.'
+   shuffle()
+   msg.textContent=style.toUpperCase()+' '+w+' × '+h+' siap. Pratinjau menampilkan pola berikutnya.'
   }catch{msg.textContent='PNG gagal dibuat. Coba ukuran lebih kecil.'}
-  finally{c.width=c.height=1;btn.disabled=false}
+  finally{c.width=c.height=1;for(const b of [...choices,el('reroll'),btn,width,height,el('swap')])b.disabled=false}
  }
 }
 initKit()
